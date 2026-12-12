@@ -1,0 +1,34 @@
+<UserControl x:Class="Vortex.App.Views.DnsMonitorView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:help="clr-namespace:Vortex.App.Help">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <DockPanel Margin="0,0,0,12">
+            <Button DockPanel.Dock="Right" Content="Pomoć" Style="{StaticResource GhostButton}" Margin="0" VerticalAlignment="Center" help:HelpOpener.Topic="Dns" />
+            <TextBlock Text="DNS monitor" FontSize="22" FontWeight="SemiBold" VerticalAlignment="Center" />
+        </DockPanel>
+        <TextBlock Grid.Row="1" TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}" Margin="0,0,0,8"
+                   Text="Upiti se čitaju iz Windows DNS klijenta. DNS preko HTTPS-a, DNS preko TLS-a i alati koji šalju sopstvene DNS pakete ovde se ne pojavljuju." />
+        <Border Grid.Row="2" Background="White" CornerRadius="12" Padding="4">
+            <Grid>
+                <DataGrid ItemsSource="{Binding Queries}" help:ColumnTips.Topic="Dns">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Vreme" Binding="{Binding TimeText}" Width="160" />
+                        <DataGridTextColumn Header="Proces" Binding="{Binding ProcessText}" Width="140" />
+                        <DataGridTextColumn Header="PID" Binding="{Binding PidText}" Width="70" />
+                        <DataGridTextColumn Header="Domen" Binding="{Binding QueryName}" Width="240" />
+                        <DataGridTextColumn Header="Tip" Binding="{Binding QueryTypeName}" Width="80" />
+                        <DataGridTextColumn Header="Adrese" Binding="{Binding AddressText}" Width="260" />
+                        <DataGridTextColumn Header="Status" Binding="{Binding StatusName}" Width="160" />
+                    </DataGrid.Columns>
+                </DataGrid>
+                <TextBlock Text="{Binding EmptyMessage}" Visibility="{Binding EmptyMessage, Converter={StaticResource EmptyToCollapsed}}" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{StaticResource MutedBrush}" Margin="20" TextWrapping="Wrap" TextAlignment="Center" />
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

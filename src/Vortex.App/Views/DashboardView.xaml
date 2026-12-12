@@ -1,0 +1,77 @@
+<UserControl x:Class="Vortex.App.Views.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:views="clr-namespace:Vortex.App.Views"
+             xmlns:help="clr-namespace:Vortex.App.Help">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="20">
+            <DockPanel Margin="0,0,12,12">
+                <Button DockPanel.Dock="Right" Content="Pomoć" Style="{StaticResource GhostButton}" Margin="0" VerticalAlignment="Center" help:HelpOpener.Topic="Dashboard" />
+                <TextBlock Text="Kontrolna tabla" FontSize="22" FontWeight="SemiBold" VerticalAlignment="Center" />
+            </DockPanel>
+            <UniformGrid Columns="4" Margin="0,0,12,0">
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="Slanje" Style="{StaticResource MetricLabel}" />
+                        <TextBlock Text="{Binding Upload}" Style="{StaticResource MetricValue}" />
+                        <TextBlock Text="{Binding SendRate, StringFormat=Sada {0}}" Foreground="{StaticResource MutedBrush}" Margin="0,6,0,0" />
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="Prijem" Style="{StaticResource MetricLabel}" />
+                        <TextBlock Text="{Binding Download}" Style="{StaticResource MetricValue}" />
+                        <TextBlock Text="{Binding ReceiveRate, StringFormat=Sada {0}}" Foreground="{StaticResource MutedBrush}" Margin="0,6,0,0" />
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="Aktivne veze" Style="{StaticResource MetricLabel}" />
+                        <TextBlock Text="{Binding ActiveConnections}" Style="{StaticResource MetricValue}" />
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource Card}" Margin="0,0,0,12">
+                    <StackPanel>
+                        <TextBlock Text="Procesi na mreži" Style="{StaticResource MetricLabel}" />
+                        <TextBlock Text="{Binding ActiveProcesses}" Style="{StaticResource MetricValue}" />
+                    </StackPanel>
+                </Border>
+            </UniformGrid>
+            <Border Style="{StaticResource Card}" Margin="0,0,12,12">
+                <StackPanel>
+                    <TextBlock Text="Protok adaptera" FontWeight="SemiBold" Margin="0,0,0,8" />
+                    <views:ThroughputChart Send="{Binding SendValues}" Receive="{Binding ReceiveValues}" />
+                    <TextBlock Text="Slanje i prijem su okteti na povezanim adapterima, bez lokalne petlje. To nije zbir bajtova po aplikaciji." Foreground="{StaticResource MutedBrush}" Margin="0,8,0,0" TextWrapping="Wrap" />
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource Card}" Margin="0,0,12,0">
+                <StackPanel>
+                    <TextBlock Text="10 najaktivnijih aplikacija" FontWeight="SemiBold" />
+                    <TextBlock Text="{Binding TopNote}" Foreground="{StaticResource MutedBrush}" Margin="0,4,0,8" TextWrapping="Wrap" />
+                    <ItemsControl ItemsSource="{Binding TopApplications}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Margin="0,4">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="120" />
+                                        <ColumnDefinition Width="120" />
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="{Binding Name}" FontWeight="SemiBold" />
+                                    <TextBlock Grid.Column="1" HorizontalAlignment="Right">
+                                        <Run Text="Slanje " />
+                                        <Run Text="{Binding UploadText, Mode=OneWay}" />
+                                    </TextBlock>
+                                    <TextBlock Grid.Column="2" HorizontalAlignment="Right">
+                                        <Run Text="Prijem " />
+                                        <Run Text="{Binding DownloadText, Mode=OneWay}" />
+                                    </TextBlock>
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

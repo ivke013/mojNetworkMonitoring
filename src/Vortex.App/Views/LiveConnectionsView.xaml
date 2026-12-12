@@ -1,0 +1,74 @@
+<UserControl x:Class="Vortex.App.Views.LiveConnectionsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:core="clr-namespace:Vortex.Core;assembly=Vortex.Core"
+             xmlns:help="clr-namespace:Vortex.App.Help">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <DockPanel Margin="0,0,0,12">
+            <Button DockPanel.Dock="Right" Content="Pomoć" Style="{StaticResource GhostButton}" Margin="0" VerticalAlignment="Center" help:HelpOpener.Topic="Live" />
+            <TextBlock Text="Aktivne veze" FontSize="22" FontWeight="SemiBold" VerticalAlignment="Center" />
+        </DockPanel>
+        <DockPanel Grid.Row="1" Margin="0,0,0,8" LastChildFill="False">
+            <Button DockPanel.Dock="Right" Content="Prati ovaj proces" Style="{StaticResource GhostButton}" Command="{Binding DataContext.FollowSelectedProcessCommand, RelativeSource={RelativeSource AncestorType=Window}}" />
+            <StackPanel Orientation="Horizontal">
+                <Border Width="14" Height="14" Background="{StaticResource NewRowBrush}" CornerRadius="3" Margin="0,0,6,0" />
+                <TextBlock Text="Nova" VerticalAlignment="Center" Margin="0,0,12,0" />
+                <Border Width="14" Height="14" Background="{StaticResource ClosedRowBrush}" CornerRadius="3" Margin="0,0,6,0" />
+                <TextBlock Text="Zatvorena" VerticalAlignment="Center" Margin="0,0,12,0" />
+                <TextBlock Text="Natuknica porta je pretpostavka po broju porta. Tilda označava približan broj bajtova." Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center" />
+            </StackPanel>
+        </DockPanel>
+        <Border Grid.Row="2" Background="White" CornerRadius="12" Padding="4">
+            <Grid>
+                <DataGrid ItemsSource="{Binding Rows}" SelectedItem="{Binding Selected}" help:ColumnTips.Topic="Live">
+                    <DataGrid.RowStyle>
+                        <Style TargetType="DataGridRow">
+                            <Setter Property="Background" Value="White" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Highlight}" Value="{x:Static core:RowHighlight.New}">
+                                    <Setter Property="Background" Value="{StaticResource NewRowBrush}" />
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding Highlight}" Value="{x:Static core:RowHighlight.Closed}">
+                                    <Setter Property="Background" Value="{StaticResource ClosedRowBrush}" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </DataGrid.RowStyle>
+                    <DataGrid.Columns>
+                        <DataGridTemplateColumn Header="" Width="36" CanUserSort="False">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Image Width="16" Height="16" Source="{Binding Icon}" />
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                        <DataGridTextColumn Header="Proces" Binding="{Binding ProcessName}" Width="140" />
+                        <DataGridTextColumn Header="PID" Binding="{Binding ProcessId}" Width="70" />
+                        <DataGridTextColumn Header="Putanja" Binding="{Binding ExecutablePath}" Width="220" />
+                        <DataGridTextColumn Header="Lokalna IP" Binding="{Binding LocalAddress}" Width="130" />
+                        <DataGridTextColumn Header="Lokalni port" Binding="{Binding LocalPort}" Width="100" />
+                        <DataGridTextColumn Header="Udaljena IP" Binding="{Binding RemoteAddress}" Width="130" />
+                        <DataGridTextColumn Header="Udaljeni port" Binding="{Binding RemotePort}" Width="110" />
+                        <DataGridTextColumn Header="Ime hosta" Binding="{Binding Hostname}" Width="160" />
+                        <DataGridTextColumn Header="Protokol" Binding="{Binding Protocol}" Width="90" />
+                        <DataGridTextColumn Header="Natuknica" Binding="{Binding PortHint}" Width="100" />
+                        <DataGridTextColumn Header="Stanje" Binding="{Binding State}" Width="130" />
+                        <DataGridTextColumn Header="Smer" Binding="{Binding Direction}" Width="160" />
+                        <DataGridTextColumn Header="Poslato" Binding="{Binding BytesSentText}" SortMemberPath="BytesSentSort" Width="90" />
+                        <DataGridTextColumn Header="Primljeno" Binding="{Binding BytesReceivedText}" SortMemberPath="BytesReceivedSort" Width="100" />
+                        <DataGridTextColumn Header="Početak" Binding="{Binding Started}" Width="200" />
+                        <DataGridTextColumn Header="Kraj" Binding="{Binding Ended}" Width="200" />
+                        <DataGridTextColumn Header="Trajanje" Binding="{Binding Duration}" SortMemberPath="DurationSort" Width="90" />
+                        <DataGridTextColumn Header="Mreža" Binding="{Binding Scope}" Width="120" />
+                    </DataGrid.Columns>
+                </DataGrid>
+                <TextBlock Text="{Binding EmptyMessage}" Visibility="{Binding EmptyMessage, Converter={StaticResource EmptyToCollapsed}}" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{StaticResource MutedBrush}" Margin="20" />
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>
